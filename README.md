@@ -141,3 +141,6 @@ Créé pour le cours DevOps - Session 2025-2026
 ## 📄 Licence
 
 MIT
+
+## Etudiant
+Marc Philippe ZAMOR
