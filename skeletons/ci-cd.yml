@@ -6,16 +6,17 @@
 # SECTION 1: DÉCLENCHEURS (TRIGGERS)
 # ============================================================================
 # Quand ce workflow s'exécute-t-il?
-name: Expense Tracker CI/CD # Tâche: Donnez un nom au pipeline (ex: "Expense Tracker CI/CD")
+name: ??? # Tâche: Donnez un nom au pipeline (ex: "Expense Tracker CI/CD")
 
 on:
   # Déclencheur 1: Quand du code est poussé (push)
   push:
-    branches: [main, feature/*]  # Tâche: Quelles branches déclencher? Conseil: Incluez main et branches de features
+    branches: [???]  # Tâche: Quelles branches déclencher? Conseil: Incluez main et branches de features
   
   # Déclencheur 2: Quand une pull request est créée
   pull_request:
-    branches: [main]  # Tâche: Quelles branches pour les PR? Conseil: Au minimum la branche principale
+    branches: [???]  # Tâche: Quelles branches pour les PR? Conseil: Au minimum la branche principale
+
 # ============================================================================
 # SECTION 2: JOBS (TRAVAUX)
 # ============================================================================
@@ -37,7 +38,7 @@ jobs:
   test-and-build:
     # Machine sur laquelle ce job s'exécute
     # GitHub Actions propose plusieurs runners: ubuntu, windows, macos
-    runs-on: ubuntu-latest  # Tâche: Quel runner choisir? Conseil: Linux est le standard pour CI/CD
+    runs-on: ???  # Tâche: Quel runner choisir? Conseil: Linux est le standard pour CI/CD
     
     # Étapes du job (exécutées sequentiellement)
     steps: 
@@ -49,7 +50,7 @@ jobs:
       # Que fait cette action?
       #   - Clone le repository GitHub
       #   - Met le code à disposition du job
-      - uses:  actions/checkout@v4  # Tâche: Quelle action GitHub pour cloner le code? Conseil: Utilisez la version 4
+      - uses: ???  # Tâche: Quelle action GitHub pour cloner le code? Conseil: Utilisez la version 4
       
       
       # ====================================================================
@@ -60,11 +61,10 @@ jobs:
       #   - Installe Node.js sur le runner
       #   - Configure npm cache (optimisation de build)
       #   - npm cache = réutiliser les dépendances téléchargées précédemment
-      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'  # Tâche: Quelle version Node.js? Conseil: Vérifiez .node-version ou package.json
-          cache: npm         # Tâche: Quelle dépendance manager cacher? Conseil: npm, yarn, ou pnpm
+          node-version: ???  # Tâche: Quelle version Node.js? Conseil: Vérifiez .node-version ou package.json
+          cache: ???       # Tâche: Quelle dépendance manager cacher? Conseil: npm, yarn, ou pnpm
       
       
       # ====================================================================
@@ -74,7 +74,6 @@ jobs:
       # Deux options: npm install (installe et peut mettre à jour) vs npm ci (installe précisément)
       # Pour CI/CD: Préférez l'option DÉTERMINISTE (même résultat à chaque build)
       # Module 3-4: Automatisation cohérente
-      - name: Install dependencies
         run: npm ci  # Tâche: Quelle commande? Conseil: npm ?? (2 lettres après npm)
       
       
@@ -85,8 +84,7 @@ jobs:
       # Regardez package.json → scripts → Quel script lance les tests?
       # Module 4: Automatiser les tests dans le pipeline
       # If any test fails → job fails → pipeline RED ❌
-      - name: Run tests
-        run: npm test  # Tâche: Quelle commande lance les tests? Conseil: npm [script-name]
+        run: ???  # Tâche: Quelle commande lance les tests? Conseil: npm [script-name]
   
   # ========================================================================
   # JOB 2: dockerfile-verify - Vérifier que le Dockerfile fonctionne
@@ -95,16 +93,16 @@ jobs:
   # Modules: 6 (Docker en pratique)
   dockerfile-verify:
     # Machine
-    runs-on: ubuntu-latest  # Tâche: Quel runner? Conseil: Même que test-and-build
+    runs-on: ???  # Tâche: Quel runner? Conseil: Même que test-and-build
     
     # Ce job dépend du job défini ci-dessus. 
     # Signification: Ne pas lancer dockerfile-verify tant que test-and-build n'est pas terminé
-    needs: test-and-build  # Tâche: Quelle est la dépendance? Conseil: Le nom du job précédent
+    needs: ???  # Tâche: Quelle est la dépendance? Conseil: Le nom du job précédent
 
     
     steps:
       # Récupérer le code
-      - uses: actions/checkout@v4  # Tâche: Quelle action pour cloner le code? Conseil: Même que test-and-build
+      - uses: ???  # Tâche: Quelle action pour cloner le code? Conseil: Même que test-and-build
       
       
       # ====================================================================
@@ -114,7 +112,7 @@ jobs:
       # -t [nom:version] = Nommer et versionner l'image
       # . = Utiliser le répertoire courant comme contexte de build
       - name: Build Docker image
-        run: docker build -t my-app .  # Tâche: Quelle commande pour construire l'image? 
+        run: ???  # Tâche: Quelle commande pour construire l'image? 
          
       
       
