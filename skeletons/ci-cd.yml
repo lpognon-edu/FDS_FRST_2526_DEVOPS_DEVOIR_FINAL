@@ -41,7 +41,7 @@ jobs:
     runs-on: ???  # Tâche: Quel runner choisir? Conseil: Linux est le standard pour CI/CD
     
     # Étapes du job (exécutées sequentiellement)
-    steps:
+    steps: 
       
       # ====================================================================
       # ÉTAPE 1: Récupérer le code depuis Git
@@ -50,7 +50,7 @@ jobs:
       # Que fait cette action?
       #   - Clone le repository GitHub
       #   - Met le code à disposition du job
-      - uses:  ???  # Tâche: Quelle action GitHub pour cloner le code? Conseil: Utilisez la version 4
+      - uses: ???  # Tâche: Quelle action GitHub pour cloner le code? Conseil: Utilisez la version 4
       
       
       # ====================================================================
@@ -61,10 +61,10 @@ jobs:
       #   - Installe Node.js sur le runner
       #   - Configure npm cache (optimisation de build)
       #   - npm cache = réutiliser les dépendances téléchargées précédemment
-      - uses: actions/setup-node@v4
+        uses: actions/setup-node@v4
         with:
           node-version: ???  # Tâche: Quelle version Node.js? Conseil: Vérifiez .node-version ou package.json
-          cache: ???         # Tâche: Quelle dépendance manager cacher? Conseil: npm, yarn, ou pnpm
+          cache: ???       # Tâche: Quelle dépendance manager cacher? Conseil: npm, yarn, ou pnpm
       
       
       # ====================================================================
@@ -74,7 +74,7 @@ jobs:
       # Deux options: npm install (installe et peut mettre à jour) vs npm ci (installe précisément)
       # Pour CI/CD: Préférez l'option DÉTERMINISTE (même résultat à chaque build)
       # Module 3-4: Automatisation cohérente
-      - run: ???  # Tâche: Quelle commande? Conseil: npm ?? (2 lettres après npm)
+        run: npm ci  # Tâche: Quelle commande? Conseil: npm ?? (2 lettres après npm)
       
       
       # ====================================================================
@@ -84,7 +84,7 @@ jobs:
       # Regardez package.json → scripts → Quel script lance les tests?
       # Module 4: Automatiser les tests dans le pipeline
       # If any test fails → job fails → pipeline RED ❌
-      - run: ???  # Tâche: Quelle commande lance les tests? Conseil: npm [script-name]
+        run: ???  # Tâche: Quelle commande lance les tests? Conseil: npm [script-name]
   
   # ========================================================================
   # JOB 2: dockerfile-verify - Vérifier que le Dockerfile fonctionne
@@ -112,7 +112,7 @@ jobs:
       # -t [nom:version] = Nommer et versionner l'image
       # . = Utiliser le répertoire courant comme contexte de build
       - name: Build Docker image
-        run: ??? # Tâche: Quelle commande pour construire l'image? 
+        run: ???  # Tâche: Quelle commande pour construire l'image? 
          
       
       

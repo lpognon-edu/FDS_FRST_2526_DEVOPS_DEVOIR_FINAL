@@ -64,7 +64,7 @@ EXPOSE ???
 # Que doit-il se passer quand le conteneur démarre?
 # Conseil: Regardez package.json → scripts pour voir les valeurs disponibles
 # Format: CMD ["commande", "arg1", "arg2", ...]
-CMD ???
+CMD [???, ???]
 
 # ========================================================================
 # NOTES PÉDAGOGIQUES (de Module 5-6)
