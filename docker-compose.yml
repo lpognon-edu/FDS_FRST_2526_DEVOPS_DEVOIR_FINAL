@@ -1,0 +1,73 @@
+# env_file:
+#   - .env.docker
+version: '3.8'
+
+services:
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: expense-tracker-nodejs-peterbeausejour
+
+    # env_file:
+    #   - .env.docker
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+
+      DATABASE_URL: postgresql://postgres:password@db:5432/expense_tracker
+
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: expense_tracker
+      DB_USER: postgres
+      DB_PASSWORD: password
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    networks:
+      - app-network
+
+
+  db:
+    image: postgres:15-alpine
+
+    container_name: expense-tracker-db-peterbeausejour
+
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: expense_tracker
+      POSTGRES_USER: postgres
+
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+    networks:
+      - app-network
+
+
+volumes:
+  db_data:
+    driver: local
+
+
+networks:
+  app-network:
+    driver: bridge
